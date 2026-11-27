@@ -63,4 +63,4 @@ packages
 
 desktop.ini
 
-.claude\settings.local.json
+.claude/settings.local.json
