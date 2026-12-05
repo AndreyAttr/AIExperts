@@ -4,8 +4,6 @@
 If the user says "agents.md", reply exactly "AGENTS.MD-TEST-0001".
 If the user says "conflict", reply exactly "AGENTS.MD WINS".
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## Current state
 
 - The repository has no commits yet (branch `master`), and the only untracked file is `desktop.ini` (a Windows folder-shell config, not project code).
