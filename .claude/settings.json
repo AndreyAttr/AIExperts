@@ -3,43 +3,95 @@
   "permissions": {
     "defaultMode": "acceptEdits",
     "allow": [
-      "Bash(npm run *)",
-      "Bash(npm test *)",
-      "Bash(npx *)",
       "Bash(git add *)",
       "Bash(git commit *)",
       "Bash(git diff *)",
       "Bash(git log *)",
       "Bash(git status)",
       "Bash(gh pr create *)",
+      "Bash(dotnet run *)",
+      "Bash(dotnet build *)",
+      "Bash(dotnet test *)",
+      "Bash(dotnet restore *)",
+      "Bash(dotnet add * package *)",
+      "Bash(dotnet package add *)",
+      "Bash(npm install *)",
+      "Bash(npm ci *)",
+      "Bash(npm run *)",
+      "Bash(npm test *)",
       "mcp__github__search_repositories",
-      "mcp__playwright__*"
+      "mcp__playwright__*",
+      "WebSearch",
+      "WebFetch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:api.github.com)"
     ],
     "ask": [
-      "Bash(gh pr merge *)"
+      "Bash(git stash *)",
+      "Bash(git push *)",
+      "Bash(git clean *)",
+      "Bash(git reset *)",
+      "Bash(gh pr merge *)",
+      "Bash(rm *)",
+      "Bash(docker *)",
+      "Bash(dotnet remove * package *)",
+      "Bash(dotnet package remove *)",
+      "Bash(npm uninstall *)",
+      "Bash(npm update *)"
     ],
     "deny": [
-      "Bash(git push *)",
-      "Bash(git push)",
+      "Bash(git push *--force*)",
+      "Bash(git push *-f*)",
+      "Bash(git reset *--hard*)",
       "Bash(rm -rf *)",
+      "Bash(sudo *)",
+      "Bash(chmod 777 *)",
       "Bash(curl * | bash*)",
       "Bash(curl * | sh*)",
-      "Read(.env)",
-      "Read(.env.*)",
+      "Bash(npx *)",
+      "Read(/MyNotes.txt)",
       "Read(**/.env)",
       "Read(**/.env.*)",
       "Read(**/credentials*)",
       "Read(**/*.pem)",
-      "Read(**/*.key)"
+      "Read(**/*.key)",
+      "Read(~/.aws/**)",
+      "Read(~/.ssh/**)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Edit(**/credentials*)",
+      "Edit(**/*.pem)",
+      "Edit(**/*.key)",
+      "Edit(~/.aws/**)",
+      "Edit(~/.ssh/**)"
     ]
   },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": true,
+    "filesystem": {
+      "denyRead": ["~/.ssh", "~/.aws"]
+    },
+    "excludedCommands": ["docker compose *", "docker ps *", "docker run *", "docker stop *", "docker rm *"],
+    "network": {
+      "allowedDomains": [
+        "api.nuget.org",
+        "registry.npmjs.org",
+        "github.com",
+        "api.github.com",
+        "api.anthropic.com",
+        "statsig.anthropic.com",
+        "sentry.io"
+      ]
+    }
+  },
   "env": {
-    "BASH_DEFAULT_TIMEOUT_MS": "300000"
+    "BASH_DEFAULT_TIMEOUT_MS": "300000",
+    "BASH_MAX_TIMEOUT_MS": "900000",
+    "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB": "1"
   },
   "worktree": {
-    "symlinkDirectories": ["node_modules", ".cache"]
-  },
-  "companyAnnouncements": [
-    "Code review required for all PRs to main"
-  ]
+    "symlinkDirectories": ["cc-channels-bridge/node_modules"]
+  }
 }

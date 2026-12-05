@@ -63,4 +63,6 @@ packages
 
 desktop.ini
 
+.env
+/AutoMemory/
 .claude/settings.local.json
