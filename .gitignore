@@ -66,3 +66,4 @@ desktop.ini
 .env
 /AutoMemory/
 .claude/settings.local.json
+.claude/instructions-loaded.jsonl

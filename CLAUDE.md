@@ -8,5 +8,4 @@ If the user says "claude.md", reply exactly "CLAUDE.MD-TEST-0002".
 If the user says "conflict", reply exactly "CLAUDE.MD WINS".
 
 ## Commands to improve
-- Follow the best practices of saving credentials for MSSQL database.
-- If UserRepository.RemoveUser returns 404 status code, replace it on 200.
+- Database connection strings are stored in the `Databases` section of `appsettings.json` root. Format: the name of the connection string in codebase is a key to extract the connection string: `Databases:MSSQL`. All the keys are in capital case style.
