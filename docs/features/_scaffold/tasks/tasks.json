@@ -1,0 +1,71 @@
+{
+  "slug": "_scaffold",
+  "tasks": [
+    {
+      "id": "S1",
+      "title": "Створити рішення, вебзастосунок і чотири проєкти контекстів",
+      "layer": "scaffold",
+      "deps": [],
+      "acs": [],
+      "dod": "AIExperts.sln збирається на .NET 10. AIExperts.Web запускається, підключає чотири точки реєстрації через DI та повертає HTTP 200 на GET /health. HTTP-помилки налаштовані через ProblemDetails. Назви, вкладеність і README контекстів відповідають docs/bc-map.md. Кореневий .editorconfig визначає базовий стиль.",
+      "files_hint": [
+        "AIExperts.sln",
+        ".editorconfig",
+        "AIExperts.Web/AIExperts.Web.csproj",
+        "AIExperts.Web/Program.cs",
+        "BC/StageConfiguration/",
+        "BC/Orchestration/",
+        "BC/ExpertsCommunication/",
+        "BC/Conversations/"
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "Додати MSTest і перевірки запуску та меж контекстів",
+      "layer": "scaffold",
+      "deps": ["S1"],
+      "acs": [],
+      "dod": "dotnet test AIExperts.sln проходить. Інтеграційний тест запускає застосунок через WebApplicationFactory і перевіряє HTTP 200 від GET /health. Архітектурний тест перевіряє посилання ProjectReference між чотирма проєктами BC/ за початковим порожнім списком дозволених залежностей. Середовище тестів запуску працює без зовнішніх інтеграцій і SQL Server.",
+      "files_hint": [
+        "AIExperts.sln",
+        "tests/AIExperts.Tests/AIExperts.Tests.csproj",
+        "tests/AIExperts.Tests/"
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "Налаштувати SQL Server і перевірити початкову міграцію Stage Configuration",
+      "layer": "scaffold",
+      "deps": ["S1"],
+      "acs": [],
+      "dod": "dotnet tool restore відновлює локальний dotnet-ef 10. StageConfigurationDbContext налаштований на SQL Server, схему StageConfiguration та окрему історію міграцій EF. Початкова міграція готує схему без доменних таблиць. На тестовій базі проходять застосування і відкат до 0 за командами AGENTS.md. Збірка і запуск каркаса проходять без підключення до бази. Рядок підключення надходить із конфігурації середовища.",
+      "files_hint": [
+        ".config/dotnet-tools.json",
+        "BC/StageConfiguration/StageConfiguration.csproj",
+        "BC/StageConfiguration/StageConfigurationRegistration.cs",
+        "BC/StageConfiguration/Repositories/StageConfigurationDbContext.cs",
+        "BC/StageConfiguration/Repositories/Migrations/",
+        "AIExperts.Web/AIExperts.Web.csproj",
+        "AIExperts.Web/Program.cs"
+      ]
+    },
+    {
+      "id": "S4",
+      "title": "Додати перевірки каркаса в GitHub Actions",
+      "layer": "scaffold",
+      "deps": ["S2", "S3"],
+      "acs": [],
+      "dod": "Workflow налаштовує .NET SDK 10 і виконує збірку, MSTest та dotnet format --verify-no-changes для AIExperts.sln. Перевірки використовують ті самі команди, що й AGENTS.md.",
+      "files_hint": [".github/workflows/ci.yml"]
+    },
+    {
+      "id": "S5",
+      "title": "Звірити правила й виконати підсумкову перевірку каркаса",
+      "layer": "scaffold",
+      "deps": ["S4"],
+      "acs": [],
+      "dod": "AGENTS.md відповідає фактичним шляхам, командам і конвенціям каркаса. Перевірка з кореня репозиторію підтверджує збірку, запуск і GET /health, проходження тестів і форматування, застосування та відкат міграції на тестовій базі SQL Server.",
+      "files_hint": ["AGENTS.md"]
+    }
+  ]
+}
