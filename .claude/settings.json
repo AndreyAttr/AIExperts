@@ -91,6 +91,7 @@
     "EDITOR":"code",
     "BASH_DEFAULT_TIMEOUT_MS": "300000",
     "BASH_MAX_TIMEOUT_MS": "900000",
+    "CLAUDE_CODE_FORK_SUBAGENT": "1",
     "CLAUDE_CODE_SUBPROCESS_ENV_SCRUB": "0"
   },
   "worktree": {
