@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AIExperts.Tests" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14" PrivateAssets="all" />
+    <ProjectReference Include="../BC/StageConfiguration/StageConfiguration.csproj" />
+    <ProjectReference Include="../BC/Orchestration/Orchestration.csproj" />
+    <ProjectReference Include="../BC/ExpertsCommunication/ExpertsCommunication.csproj" />
+    <ProjectReference Include="../BC/Conversations/Conversations.csproj" />
+  </ItemGroup>
+</Project>
